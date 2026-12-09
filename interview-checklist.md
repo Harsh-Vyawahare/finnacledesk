@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.FinnacleDesk operates on a modular design principle in which each module plays a specific role. The chat window receives employee messages, the server manages communication between client and server, while handle(message, asker) sends request to the AI agent that uses the tool to get Finance policie information. Such design simplifies maintenance and further upgrading of the software without having to rewrite it all over again. I wouldn’t consider microservices and multiple agents at the moment.
 2.
 3.
-4.
-5.
+4.Retry Strategy was implemented using Tenacity with max_tries set to 3 and exponential backoff. Waiting time is gradually increasing during each attempt (approximately 1 second for first attempt and 2 seconds for next one), which allows Gemini to recover from its state rather than sending the requests right away. If all attempts fail, the application transforms last exception into GeminiAPIError, which is used by the handler to display user-friendly error message.
+5.Model takes in the input message from the employee along with the respective system command to provide the output. This assignment makes use of the fabricated data of employees and the Finance department, and the API key of Gemini is stored in the `.env` file instead of hard-coding or including it in the front-end code. Additionally, I ensure that the identity of the one asking is different from the message itself.
 6.
-7.
-8.
+7.The model is then provided with the employee's message and the specific system instruction that must be followed to respond. The project involves using fictitious employee and Finance information, while the Gemini API key is stored in the .env file. I also ensure that the user identity is kept separately from the actual message for the purpose of ensuring that the app does not take anything for granted just because it's been written in the chat by an employee.
+8.The modules in FinnacleDesk were done one after another, and not from scratch, but using the given starter project. My role here is to define the requirements, guide Kiro through implementation, check its code output and test the result with the regression test and chat interface. I also keep track of project history through Git commits, module tags and Kiro's notes on the implementation process. I do not see Kiro as just a coding tool; on the contrary, I analyze all its output. For instance, I had doubts about the implementation of the retry timer because the timer restarted at every retry. So I asked it to make a change in the implementation scheme.
