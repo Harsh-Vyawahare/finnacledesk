@@ -5,8 +5,10 @@ the tool's name, its description (the docstring) and its inputs (the parameters)
 so write the description for the model: what the tool returns, and in what format.
 """
 
+import csv
 import json
 import logging
+from pathlib import Path
 from typing import Annotated
 
 from dotenv import load_dotenv
@@ -52,3 +54,47 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    Input: None (the tool takes no parameters)
+    Returns: a JSON list of expense claims, newest first (sorted by expense_date). Each claim has:
+      - claim_id: the claim identifier (e.g., EXP-0033)
+      - employee_id: the employee who filed the claim (e.g., E017)
+      - expense_date: the date of the expense in YYYY-MM-DD format (e.g., 2026-12-07)
+      - vendor: the vendor or merchant name (e.g., "The Bay Leaf")
+      - category: the expense category (e.g., "client_entertainment", "meal", "local_conveyance")
+      - amount: the expense amount as a whole number in rupees without ₹ symbol (e.g., 4200)
+      - status: the claim status (e.g., "pending", "approved")
+      - decided_by: the approval authority ID (e.g., AUTO-001), may be empty for pending claims
+      - submitted_on: the date the claim was submitted in YYYY-MM-DD format (e.g., 2026-12-08)
+    
+    Empty decided_by values remain empty (not replaced with null or "N/A").
+    """
+    # Read and validate asker_id from context
+    asker_id = getattr(ctx.request_context.meta, "asker_id", None)
+    if not asker_id:
+        raise ValueError("No asker_id in request metadata")
+    
+    logger.info("get_my_expense_claims called by %s", asker_id)
+    
+    # Open and read the CSV file
+    csv_path = Path(__file__).parent.parent / "data" / "expense_claims.csv"
+    with open(csv_path, encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        
+        # Filter claims by employee_id
+        claims = []
+        for row in reader:
+            if row["employee_id"] == asker_id:
+                claims.append(row)
+    
+    # Sort claims by expense_date descending (newest first)
+    claims.sort(key=lambda c: c["expense_date"], reverse=True)
+    
+    # Return JSON-serialized result
+    return json.dumps(claims, ensure_ascii=False)
+
