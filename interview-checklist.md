@@ -48,6 +48,8 @@ Module 3b- The FinnacleDesk is built on a modular architecture, where the chat p
 
 Module 3b- The agent cannot make use of another employee’s expense claims that are private. Module 3a obtains the identity of the employee by making use of MCP metadata rather than receiving it as an employee ID. Module 3b uses the guard to filter requests containing another employee’s ID before passing them on to the AI model. The agent is allowed four requests only.
 
+Module-4: The agent should not have access to the other employees' confidential claims. In Module 3a, the employee id of the authenticated user is retrieved from the MCP _meta, whereas Module 3b’s guard does not allow any requests which involve an employee other than the one whose claims the agent is checking. The agent has a limit of only four calls to the AI.
+
 4.Retry Strategy was implemented using Tenacity with max_tries set to 3 and exponential backoff. Waiting time is gradually increasing during each attempt (approximately 1 second for first attempt and 2 seconds for next one), which allows Gemini to recover from its state rather than sending the requests right away. If all attempts fail, the application transforms last exception into GeminiAPIError, which is used by the handler to display user-friendly error message.
 
 
@@ -60,7 +62,11 @@ Module 3a- The application utilizes the employee’s message and the system’s 
 
 Module 3b- Module 2 employs vector similarity and Top-K retrieval to identify the related Finance rules. Python sets validate the existence of citation rule IDs in the retrieved results. Module 3b leverages LangGraph's StateGraph for controlling the model and tool execution process. Employee IDs are identified using regular expression patterns, and four call limits prevent recursion issues.
 
+Module-4: Module 2 utilizes Vector Similarity and Top-k Retrieval. Module 3b utilizes StateGraph from the LangGraph system for tool/model execution control. Module 4 constructs a collection of normalized (vendor, date) pairs for quick duplicate elimination, prioritized according to FIN-008 > FIN-003 > FIN-001.
+
 7.The model is then provided with the employee's message and the specific system instruction that must be followed to respond. The project involves using fictitious employee and Finance information, while the Gemini API key is stored in the .env file. I also ensure that the user identity is kept separately from the actual message for the purpose of ensuring that the app does not take anything for granted just because it's been written in the chat by an employee.
+
+Module-4: I am monitoring FinnacleDesk through LangSmith. In the last 7 days, my project has logged 102 traces with 32.3K tokens costing a total of $0.01553. Median latency (P50) was 1.32 seconds, while P99 latency was 10.54 seconds with 4% errors.
 
 
 8.
@@ -71,3 +77,5 @@ Module-2 answer - FinnacleDesk module was developed in stages with the help of s
 Module 3a - Expense claim tool was developed based on the starter code and help from Kiro. I looked at its implementation, the privacy requirements for it, and validated it with 7 tests in tests/test_module3a.py. The sorting of claims based on 'submitted_on' field was one suggestion that I decided not to follow.
 
 Module 3b- FinnacleDesk was developed module-by-module using the starter code provided for each module. I reviewed Kiro’s plans, facilitated code generation, examined the code and ran tests to check the implementation. Module 3a focused on the expenses claims component. Module 3b focused on the privacy guard and LangGraph agent component. Also handled Git commit and tag management, and documentation. I used Kiro as an intelligent coding assistant and not a blind one. For instance, I didn’t sort by submitted_on since the requirement asked for expense_date.
+
+Module-4: FinnacleDesk was implemented by me module by module using the starting code project given. I have worked on claims tool in Module 3a and privacy guard and LangGraph Agent in Module 3b and I am working on deterministic claim rules in Module 4. I am assisted by Kiro in writing code, check its suggestions, perform testing and maintain version control through Git. Sorting of claims based on submitted_on was not considered due to requirements of expense_date.
