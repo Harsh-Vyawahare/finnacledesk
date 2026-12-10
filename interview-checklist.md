@@ -39,12 +39,14 @@ For each question, write two or three sentences in your own words, with one real
 
 Module 3a - FinnacleDesk employs a modular design pattern wherein the chat window, server, handle(message, asker), and tools perform different tasks. In module 3a, I included the function get_my_expense_claims in finnacle_mcp_server/server.py, which obtains the claims of the employee via the MCP server. Modularity makes the program easy to maintain, and there is no reason for me to employ microservices or multiple agents.
 
+Module 3b- The FinnacleDesk is built on a modular architecture, where the chat page takes care of messaging, the server handles communication, and handle() acts as the manager for the guard, AI agent, and tools. In Module 3b, I introduced the guard and LangGraph agent loop into the architecture. The use of microservices and agents is not needed at this stage.
 
 2.RAG is used to anchor responses to the real Finance handbook and not just the knowledge that Gemini has. In module 2, relevance is done through vector similarity and top-k retrieval techniques, and the found_rule_ids() function uses a Python set to exclude any citations that have not been found during the search. For instance, FIN-099, which is an invalid ID, will not be validated.
 
 
 3.The AI model should not make any judgment on who will have their claims accessed. The function get_my_expense_claims does not take any input from the AI model and will get the identity of the authenticated user from _meta.
 
+Module 3b- The agent cannot make use of another employee’s expense claims that are private. Module 3a obtains the identity of the employee by making use of MCP metadata rather than receiving it as an employee ID. Module 3b uses the guard to filter requests containing another employee’s ID before passing them on to the AI model. The agent is allowed four requests only.
 
 4.Retry Strategy was implemented using Tenacity with max_tries set to 3 and exponential backoff. Waiting time is gradually increasing during each attempt (approximately 1 second for first attempt and 2 seconds for next one), which allows Gemini to recover from its state rather than sending the requests right away. If all attempts fail, the application transforms last exception into GeminiAPIError, which is used by the handler to display user-friendly error message.
 
@@ -56,6 +58,7 @@ Module 3a- The application utilizes the employee’s message and the system’s 
 
 6.In my solution, I have used various types of data structures based on the type of task to be done. For module 2, I have used vector similarity with top-k query to get relevant rules from the handbook, as well as a set for quick identification of the rule ID. For other modules, graphs and decision tables have been used.
 
+Module 3b- Module 2 employs vector similarity and Top-K retrieval to identify the related Finance rules. Python sets validate the existence of citation rule IDs in the retrieved results. Module 3b leverages LangGraph's StateGraph for controlling the model and tool execution process. Employee IDs are identified using regular expression patterns, and four call limits prevent recursion issues.
 
 7.The model is then provided with the employee's message and the specific system instruction that must be followed to respond. The project involves using fictitious employee and Finance information, while the Gemini API key is stored in the .env file. I also ensure that the user identity is kept separately from the actual message for the purpose of ensuring that the app does not take anything for granted just because it's been written in the chat by an employee.
 
@@ -66,3 +69,5 @@ Module-1 answer:- The modules in FinnacleDesk were done one after another, and n
 Module-2 answer - FinnacleDesk module was developed in stages with the help of starter project that was given. The tool used in developing the module was Kiro, which gave suggestions, but I tested my way out by running regression tests and measuring progress through Git commits, tags and history guide. One suggestion that I did not agree with was the design of retry timer, where the timer started on every retry.
 
 Module 3a - Expense claim tool was developed based on the starter code and help from Kiro. I looked at its implementation, the privacy requirements for it, and validated it with 7 tests in tests/test_module3a.py. The sorting of claims based on 'submitted_on' field was one suggestion that I decided not to follow.
+
+Module 3b- FinnacleDesk was developed module-by-module using the starter code provided for each module. I reviewed Kiro’s plans, facilitated code generation, examined the code and ran tests to check the implementation. Module 3a focused on the expenses claims component. Module 3b focused on the privacy guard and LangGraph agent component. Also handled Git commit and tag management, and documentation. I used Kiro as an intelligent coding assistant and not a blind one. For instance, I didn’t sort by submitted_on since the requirement asked for expense_date.
