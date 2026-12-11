@@ -41,8 +41,11 @@ Module 3a - FinnacleDesk employs a modular design pattern wherein the chat windo
 
 Module 3b- The FinnacleDesk is built on a modular architecture, where the chat page takes care of messaging, the server handles communication, and handle() acts as the manager for the guard, AI agent, and tools. In Module 3b, I introduced the guard and LangGraph agent loop into the architecture. The use of microservices and agents is not needed at this stage.
 
+Module-6: FinnacleDesk is modularly structured. The chat page gets the messages, the server manages the communication, and handle(message, asker) controls the agent, guard, and tool. This allows for an easy to maintain and expand system without resorting to microservices and multiple agents at this juncture.
+
 2.RAG is used to anchor responses to the real Finance handbook and not just the knowledge that Gemini has. In module 2, relevance is done through vector similarity and top-k retrieval techniques, and the found_rule_ids() function uses a Python set to exclude any citations that have not been found during the search. For instance, FIN-099, which is an invalid ID, will not be validated.
 
+Module-6: RAG is used to provide evidence from the real Finance Handbook and not just from the knowledge of Gemini. In module 2, there is vector similarity and top-k retrieval, and found_rule_ids makes use of Python set to filter out fake rule IDs. Module 6 includes evaluations based on replay.
 
 3.The AI model should not make any judgment on who will have their claims accessed. The function get_my_expense_claims does not take any input from the AI model and will get the identity of the authenticated user from _meta.
 
@@ -72,6 +75,7 @@ Module-5: Module 5 implements the state machine mechanism for controlling the tr
 
 Module-4: I am monitoring FinnacleDesk through LangSmith. In the last 7 days, my project has logged 102 traces with 32.3K tokens costing a total of $0.01553. Median latency (P50) was 1.32 seconds, while P99 latency was 10.54 seconds with 4% errors.
 
+Module-6: My project has generated 130 traces, used up 58.9K tokens, and has cost $0.03 in the past 7 days. I measure FinnacleDesk performance via LangSmith. The latency for P50 is 1.40 seconds, the P99 latency is 14.51 seconds, and the error rate is 3%.
 
 8.
 Module-1 answer:- The modules in FinnacleDesk were done one after another, and not from scratch, but using the given starter project. My role here is to define the requirements, guide Kiro through implementation, check its code output and test the result with the regression test and chat interface. I also keep track of project history through Git commits, module tags and Kiro's notes on the implementation process. I do not see Kiro as just a coding tool; on the contrary, I analyze all its output. For instance, I had doubts about the implementation of the retry timer because the timer restarted at every retry. So I asked it to make a change in the implementation scheme.
@@ -85,3 +89,5 @@ Module 3b- FinnacleDesk was developed module-by-module using the starter code pr
 Module-4: FinnacleDesk was implemented by me module by module using the starting code project given. I have worked on claims tool in Module 3a and privacy guard and LangGraph Agent in Module 3b and I am working on deterministic claim rules in Module 4. I am assisted by Kiro in writing code, check its suggestions, perform testing and maintain version control through Git. Sorting of claims based on submitted_on was not considered due to requirements of expense_date.
 
 Module-5: In module 5, I did some work on secure approval links using HMAC-SHA256 signatures and first click wins approach. I helped Kiro with their understanding of the code for four functions in links.py and tested the behavior using locked tests.
+
+Module-6: The module of FinnacleDesk was built up piece by piece using the starter project that had been supplied along with the help of Kiro for programming. The modules include the expense claims module, privacy guard, LangGraph agent, deterministics claims rules, and secure approval links.
