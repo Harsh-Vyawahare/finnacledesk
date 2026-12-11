@@ -48,6 +48,8 @@ Module 3b- The FinnacleDesk is built on a modular architecture, where the chat p
 
 Module 3b- The agent cannot make use of another employee’s expense claims that are private. Module 3a obtains the identity of the employee by making use of MCP metadata rather than receiving it as an employee ID. Module 3b uses the guard to filter requests containing another employee’s ID before passing them on to the AI model. The agent is allowed four requests only.
 
+Module-5:- The agent itself cannot approve claims independently or gain access to other employees’ personal claims. In module 5, the approval links are secured through HMAC-SHA256 signatures, while the check_token() function ignores the forged or expired links. The record_decision() method uses an SQL UPDATE query with conditionals to update the claim’s status only once per valid click.
+
 Module-4: The agent should not have access to the other employees' confidential claims. In Module 3a, the employee id of the authenticated user is retrieved from the MCP _meta, whereas Module 3b’s guard does not allow any requests which involve an employee other than the one whose claims the agent is checking. The agent has a limit of only four calls to the AI.
 
 4.Retry Strategy was implemented using Tenacity with max_tries set to 3 and exponential backoff. Waiting time is gradually increasing during each attempt (approximately 1 second for first attempt and 2 seconds for next one), which allows Gemini to recover from its state rather than sending the requests right away. If all attempts fail, the application transforms last exception into GeminiAPIError, which is used by the handler to display user-friendly error message.
